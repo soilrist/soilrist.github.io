@@ -1,0 +1,12 @@
+GT1 900 1/1 static - -
+{y}SETTINGS
+Type a number. Press it again to
+switch it on or off.
+{w}
+{c}901 Large text
+{c}902 High contrast
+{c}903 Language (EN / KO)
+{c}904 Reduce motion
+{w}
+Settings stay on this device only.
+100 Index|101 Help|901 Large|902 HiCon

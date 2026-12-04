@@ -1,0 +1,7 @@
+GT1 101 1/1 static - -
+{y}HOW TO USE
+Type 3 digits to open a page.
+Backspace removes the last digit.
+Wait 10s to clear an entry.
+Official instructions come first.
+100 Index|101 Help|110 Alert|190 Hold

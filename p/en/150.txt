@@ -1,0 +1,9 @@
+GT1 150 1/1 static - -
+{y}SHELTERS BY AREA
+{w}Official instructions come first.
+This is a SNAPSHOT, not live.
+{c}
+No shelter data in snapshot.
+{w}
+Type 100 for the index.
+100 Index|101 Help|110 Alert|190 Hold

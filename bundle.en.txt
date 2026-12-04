@@ -1,0 +1,119 @@
+GT1 100 1/1 static - -
+INDEX
+{y}Official instructions come first.
+Type 3 digits to open a page.
+{w}
+{c}110 Alert messages (SNAPSHOT)
+{c}150 Shelters by area
+{c}190 On hold (not verified)
+{c}200 Case: Yeongdeok 2025
+{c}300 Earthquakes (SNAPSHOT)
+{c}900 Settings
+{w}
+Data is a SNAPSHOT, not live.
+100 Index|101 Help|110 Alert|190 HoldGT1 101 1/1 static - -
+{y}HOW TO USE
+Type 3 digits to open a page.
+Backspace removes the last digit.
+Wait 10s to clear an entry.
+Official instructions come first.
+100 Index|101 Help|110 Alert|190 HoldGT1 110 1/1 static - -
+{y}ALERT MESSAGES
+{w}Official instructions come first.
+This is a SNAPSHOT, not live.
+{c}
+No current alerts in snapshot.
+{w}
+Type 100 for the index.
+100 Index|101 Help|150 Shelter|190 HoldGT1 150 1/1 static - -
+{y}SHELTERS BY AREA
+{w}Official instructions come first.
+This is a SNAPSHOT, not live.
+{c}
+No shelter data in snapshot.
+{w}
+Type 100 for the index.
+100 Index|101 Help|110 Alert|190 HoldGT1 199 1/1 static - -
+{y}SOURCES
+Official instructions come first.
+Data is a SNAPSHOT, not live.
+{w}
+{c}Alerts: MOIS, CC BY 4.0
+{c}Shelters: MOIS, open data
+{c}Quakes: USGS, public domain
+{w}
+Each page shows its saved time.
+Saved time: see the page footer.
+100 Index|101 Help|110 Alert|900 SetupGT1 201 1/1 archive - -
+{y}CASE REPLAY: EN ONLY TEST
+{w}This page exists only in
+{w}English. No Korean version.
+{w}Used to test language fallback
+{w}in automated E2E tests.
+100 Idx|101 Help|110 Alert|200 CasesGT1 888 1/1 static - -
+{y}TEST PAGE
+{r}RED {g}GREEN {y}YELLOW
+{m}MAGENTA {c}CYAN {w}WHITE
+█▀▄▌▐░ blocks
+한글 넓은 글자 wide chars
+100 Index|101 Help|199 Sources|900 SetupGT1 900 1/1 static - -
+{y}SETTINGS
+Type a number. Press it again to
+switch it on or off.
+{w}
+{c}901 Large text
+{c}902 High contrast
+{c}903 Language (EN / KO)
+{c}904 Reduce motion
+{w}
+Settings stay on this device only.
+100 Index|101 Help|901 Large|902 HiConGT1 901 1/1 static - -
+{y}LARGE TEXT           P901
+{w}Large text is now: {VAL}
+{w}Type 901 again to toggle.
+{w}
+{w}ON: glyphs 24px min; lines
+{w}reflow to screen width; row
+{w}colour preserved per line.
+{w}OFF: normal 40x24 grid.
+{w}
+{w}Official instructions first.
+100 Idx|902 HiCon|903 Lang|904 MotnGT1 902 1/1 static - -
+{y}HIGH CONTRAST         P902
+{w}High contrast is now: {VAL}
+{w}Type 902 again to toggle.
+{w}
+{w}ON: only white and yellow
+{w}text on black background.
+{w}All other colours -> white.
+{w}ON HOLD shown as text too.
+{w}OFF: all six colours shown.
+{w}
+{w}Official instructions first.
+100 Idx|901 Large|903 Lang|904 MotnGT1 903 1/1 static - -
+{y}LANGUAGE              P903
+{w}Language is now: {VAL}
+{w}Type 903 again to toggle.
+{w}
+{w}EN: English pages (default)
+{w}KO: Korean pages (한국어)
+{w}
+{w}If a Korean page is missing,
+{w}English is shown with
+{w}EN ONLY in the status row.
+{w}
+{w}Official instructions first.
+100 Idx|901 Large|902 HiCon|904 MotnGT1 904 1/1 static - -
+{y}REDUCE MOTION         P904
+{w}Reduce motion is now: {VAL}
+{w}Type 904 again to toggle.
+{w}
+{w}ON: clock shows HH:MM only;
+{w}CSS transitions off.
+{w}Default ON if device reports
+{w}prefers-reduced-motion.
+{w}OFF: seconds shown; normal
+{w}transitions apply.
+{w}
+{w}Official instructions first.
+100 Idx|901 Large|902 HiCon|903 Lang

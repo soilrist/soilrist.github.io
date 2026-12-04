@@ -1,0 +1,13 @@
+GT1 902 1/1 static - -
+{y}HIGH CONTRAST         P902
+{w}High contrast is now: {VAL}
+{w}Type 902 again to toggle.
+{w}
+{w}ON: only white and yellow
+{w}text on black background.
+{w}All other colours -> white.
+{w}ON HOLD shown as text too.
+{w}OFF: all six colours shown.
+{w}
+{w}Official instructions first.
+100 Idx|901 Large|903 Lang|904 Motn

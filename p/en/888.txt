@@ -1,0 +1,7 @@
+GT1 888 1/1 static - -
+{y}TEST PAGE
+{r}RED {g}GREEN {y}YELLOW
+{m}MAGENTA {c}CYAN {w}WHITE
+█▀▄▌▐░ blocks
+한글 넓은 글자 wide chars
+100 Index|101 Help|199 Sources|900 Setup

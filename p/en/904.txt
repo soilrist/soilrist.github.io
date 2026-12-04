@@ -1,0 +1,14 @@
+GT1 904 1/1 static - -
+{y}REDUCE MOTION         P904
+{w}Reduce motion is now: {VAL}
+{w}Type 904 again to toggle.
+{w}
+{w}ON: clock shows HH:MM only;
+{w}CSS transitions off.
+{w}Default ON if device reports
+{w}prefers-reduced-motion.
+{w}OFF: seconds shown; normal
+{w}transitions apply.
+{w}
+{w}Official instructions first.
+100 Idx|901 Large|902 HiCon|903 Lang

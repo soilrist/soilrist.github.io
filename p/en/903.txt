@@ -1,0 +1,14 @@
+GT1 903 1/1 static - -
+{y}LANGUAGE              P903
+{w}Language is now: {VAL}
+{w}Type 903 again to toggle.
+{w}
+{w}EN: English pages (default)
+{w}KO: Korean pages (한국어)
+{w}
+{w}If a Korean page is missing,
+{w}English is shown with
+{w}EN ONLY in the status row.
+{w}
+{w}Official instructions first.
+100 Idx|901 Large|902 HiCon|904 Motn

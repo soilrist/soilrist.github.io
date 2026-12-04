@@ -1,0 +1,7 @@
+GT1 201 1/1 archive - -
+{y}CASE REPLAY: EN ONLY TEST
+{w}This page exists only in
+{w}English. No Korean version.
+{w}Used to test language fallback
+{w}in automated E2E tests.
+100 Idx|101 Help|110 Alert|200 Cases

@@ -1,0 +1,14 @@
+GT1 100 1/1 static - -
+INDEX
+{y}Official instructions come first.
+Type 3 digits to open a page.
+{w}
+{c}110 Alert messages (SNAPSHOT)
+{c}150 Shelters by area
+{c}190 On hold (not verified)
+{c}200 Case: Yeongdeok 2025
+{c}300 Earthquakes (SNAPSHOT)
+{c}900 Settings
+{w}
+Data is a SNAPSHOT, not live.
+100 Index|101 Help|110 Alert|190 Hold

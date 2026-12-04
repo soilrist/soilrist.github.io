@@ -1,0 +1,9 @@
+GT1 110 1/1 static - -
+{y}ALERT MESSAGES
+{w}Official instructions come first.
+This is a SNAPSHOT, not live.
+{c}
+No current alerts in snapshot.
+{w}
+Type 100 for the index.
+100 Index|101 Help|150 Shelter|190 Hold

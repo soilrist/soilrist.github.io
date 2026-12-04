@@ -1,0 +1,12 @@
+GT1 199 1/1 static - -
+{y}SOURCES
+Official instructions come first.
+Data is a SNAPSHOT, not live.
+{w}
+{c}Alerts: MOIS, CC BY 4.0
+{c}Shelters: MOIS, open data
+{c}Quakes: USGS, public domain
+{w}
+Each page shows its saved time.
+Saved time: see the page footer.
+100 Index|101 Help|110 Alert|900 Setup

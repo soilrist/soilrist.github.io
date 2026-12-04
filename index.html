@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Ghost Teletext</title>
+  <style>:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;height:100%}body{background:#000;color:#fff;font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}#grid{margin:0;padding:.25rem;white-space:pre;line-height:1.2;font-size:min(3.9vw,3.3vh)}#grid .wd{display:inline-block;width:2ch}#grid .r{color:#ff4040}#grid .g{color:#40ff40}#grid .y{color:#ffff40}#grid .m{color:#ff40ff}#grid .c{color:#40ffff}#grid .w{color:#ffffff}.visually-hidden{position:absolute !important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}#keypad{display:flex;flex-direction:column;gap:4px;padding:4px;background:#111;border-top:1px solid #333}.kp-digits{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.kp-nav{display:flex;gap:4px}.kp-colours{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.kp-btn{min-width:48px;min-height:48px;padding:0;background:#222;color:#fff;border:1px solid #444;border-radius:4px;font-family:inherit;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;width:100%;outline:2px solid transparent;outline-offset:2px}.kp-btn:focus-visible{outline:2px solid #fff}.kp-btn:active{background:#444}.kp-prev,.kp-next{background:#1a1a2e}.kp-clear{background:#2a1a1a}.kp-colour{flex-direction:column;gap:2px;font-size:0.7rem;padding:4px 2px;overflow:hidden}.kp-colour .kp-colour-label{font-size:0.65rem;line-height:1.1;text-align:center;word-break:break-all;display:block;color:#fff}.kp-r{border-top:4px solid #ff0000}.kp-g{border-top:4px solid #00ff00}.kp-y{border-top:4px solid #ffff00}.kp-c{border-top:4px solid #00ffff}html.large-text #grid{font-size:24px;white-space:pre-wrap;overflow-wrap:anywhere}html.large-text #grid .wd,html.large-text .cell-wide{display:inline}html.high-contrast #grid .r,html.high-contrast #grid .m,html.high-contrast #grid .c,html.high-contrast #grid .g{color:#ffffff}html.reduced-motion *,html.reduced-motion *::before,html.reduced-motion *::after{transition:none !important;animation:none !important}</style>
+</head>
+<body>
+  <pre id="grid" aria-hidden="true"></pre>
+  <div id="sr" aria-live="polite" class="visually-hidden"></div>
+
+  <!-- On-screen keypad (Requirement 5): digits 1-9, C, 0, prev/next, colour keys -->
+  <div id="keypad" role="group" aria-label="Keypad">
+    <div class="kp-digits">
+      <button class="kp-btn" data-digit="1" aria-label="1">1</button>
+      <button class="kp-btn" data-digit="2" aria-label="2">2</button>
+      <button class="kp-btn" data-digit="3" aria-label="3">3</button>
+      <button class="kp-btn" data-digit="4" aria-label="4">4</button>
+      <button class="kp-btn" data-digit="5" aria-label="5">5</button>
+      <button class="kp-btn" data-digit="6" aria-label="6">6</button>
+      <button class="kp-btn" data-digit="7" aria-label="7">7</button>
+      <button class="kp-btn" data-digit="8" aria-label="8">8</button>
+      <button class="kp-btn" data-digit="9" aria-label="9">9</button>
+      <button class="kp-btn kp-prev" id="kp-prev" aria-label="Previous page">&#9664;</button>
+      <button class="kp-btn" data-digit="0" aria-label="0">0</button>
+      <button class="kp-btn kp-clear" id="kp-clear" aria-label="Clear last digit">C</button>
+    </div>
+    <div class="kp-nav">
+      <button class="kp-btn kp-next" id="kp-next" aria-label="Next page">&#9654; Next</button>
+    </div>
+    <div class="kp-colours">
+      <button class="kp-btn kp-colour kp-r" id="kp-r" data-colour="r" aria-label="Red key">&#11044;</button>
+      <button class="kp-btn kp-colour kp-g" id="kp-g" data-colour="g" aria-label="Green key">&#11044;</button>
+      <button class="kp-btn kp-colour kp-y" id="kp-y" data-colour="y" aria-label="Yellow key">&#11044;</button>
+      <button class="kp-btn kp-colour kp-c" id="kp-c" data-colour="c" aria-label="Cyan key">&#11044;</button>
+    </div>
+  </div>
+
+  <script type="text/plain" id="page-100">GT1 100 1/1 static - -
+INDEX
+{y}Official instructions come first.
+Type 3 digits to open a page.
+{w}
+{c}110 Alert messages (SNAPSHOT)
+{c}150 Shelters by area
+{c}190 On hold (not verified)
+{c}200 Case: Yeongdeok 2025
+{c}300 Earthquakes (SNAPSHOT)
+{c}900 Settings
+{w}
+Data is a SNAPSHOT, not live.
+100 Index|101 Help|110 Alert|190 Hold
+</script>
+  <script>window.__P100__="INDEX\n{y}Official instructions come first.\nType 3 digits to open a page.\n{w}\n{c}110 Alert messages (SNAPSHOT)\n{c}150 Shelters by area\n{c}190 On hold (not verified)\n{c}200 Case: Yeongdeok 2025\n{c}300 Earthquakes (SNAPSHOT)\n{c}900 Settings\n{w}\nData is a SNAPSHOT, not live.\n100 Index|101 Help|110 Alert|190 Hold";function registerSW(){if('serviceWorker' in navigator)try{navigator.serviceWorker.register('/sw.js',{scope:'/'});}catch(_){}}document.readyState==='loading'?document.addEventListener('DOMContentLoaded',registerSW):registerSW();</script>
+  <script>
+'use strict';
+(function () {
+const WIDE_RANGES = [
+[0x1100, 0x115f], 
+[0x2e80, 0xa4cf], 
+[0xac00, 0xd7a3], 
+[0xf900, 0xfaff], 
+[0xff00, 0xff60], 
+[0xffe0, 0xffe6], 
+];
+const BLOCK_CHARS = new Set(['\u2580', '\u2584', '\u2588', '\u258c', '\u2590', '\u2591']);
+function cellWidth(ch) {
+if (typeof ch !== 'string' || ch.length === 0) return 0;
+const cp = ch.codePointAt(0);
+if (BLOCK_CHARS.has(ch)) return 1;
+for (let i = 0; i < WIDE_RANGES.length; i++) {
+if (cp >= WIDE_RANGES[i][0] && cp <= WIDE_RANGES[i][1]) return 2;
+}
+return 1;
+}
+const MARKER_LETTERS = new Set(['r', 'g', 'y', 'm', 'c', 'w']);
+const MARKER_RE = /\{[rgymcw]\}/g;
+function rowWidth(row) {
+if (typeof row !== 'string') return 0;
+let width = 0;
+let i = 0;
+while (i < row.length) {
+if (row[i] === '{' && row[i + 2] === '}' && MARKER_LETTERS.has(row[i + 1])) {
+width += 1; 
+i += 3;
+continue;
+}
+const ch = String.fromCodePoint(row.codePointAt(i));
+width += cellWidth(ch);
+i += ch.length;
+}
+return width;
+}
+const STATUS_VALUES = new Set(['ok', 'hold', 'archive', 'static']);
+const KEY_ENTRY_RE = /^\s*(\d{1,3})\s+(.+?)\s*$/;
+function parsePage(text) {
+if (typeof text !== 'string') throw new Error('parsePage: input must be a string');
+const lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+while (lines.length > 0 && lines[lines.length - 1] === '') lines.pop();
+if (lines.length < 3) {
+throw new Error('page too short: expected meta, title and colour-key rows');
+}
+const metaParts = lines[0].trim().split(/\s+/);
+if (metaParts.length !== 6 || metaParts[0] !== 'GT1') {
+throw new Error('invalid meta line: ' + lines[0]);
+}
+const numStr = metaParts[1];
+const subTotalStr = metaParts[2];
+const status = metaParts[3];
+const retrieved = metaParts[4];
+const source = metaParts[5];
+if (!/^\d+$/.test(numStr)) throw new Error('invalid page number: ' + numStr);
+const number = Number(numStr);
+if (number < 100 || number > 999) {
+throw new Error('page number out of range: ' + number);
+}
+const subMatch = /^(\d+)\/(\d+)$/.exec(subTotalStr);
+if (!subMatch) throw new Error('invalid subpage: ' + subTotalStr);
+const sub = Number(subMatch[1]);
+const total = Number(subMatch[2]);
+if (sub < 1 || total < 1 || sub > total) {
+throw new Error('invalid subpage: ' + subTotalStr);
+}
+if (!STATUS_VALUES.has(status)) throw new Error('bad status: ' + status);
+const title = lines[1];
+const keyLine = lines[lines.length - 1];
+const rows = lines.slice(2, lines.length - 1);
+if (rows.length > 20) {
+throw new Error('more than 20 body rows: ' + rows.length);
+}
+const keyParts = keyLine.split('|');
+if (keyParts.length !== 4) {
+throw new Error('colour-key row not four entries: ' + keyParts.length);
+}
+const keys = keyParts.map(function (part) {
+const m = KEY_ENTRY_RE.exec(part);
+if (!m) throw new Error('invalid colour-key entry: ' + part);
+return { number: Number(m[1]), label: m[2] };
+});
+return { number, sub, total, status, retrieved, source, title, rows, keys };
+}
+function plainText(page) {
+const title = String(page.title).replace(MARKER_RE, '');
+const body = page.rows.map(function (row) { return String(row).replace(MARKER_RE, ''); });
+return 'Page ' + page.number + '. ' + title + (body.length ? '\n' + body.join('\n') : '');
+}
+function layoutRow(row) {
+const cells = [];
+let colour = 'w'; 
+const src = String(row);
+let i = 0;
+while (i < src.length) {
+if (src[i] === '{' && src[i + 2] === '}' && MARKER_LETTERS.has(src[i + 1])) {
+colour = src[i + 1];
+cells.push({ ch: ' ', colour: colour, wide: false });
+i += 3;
+continue;
+}
+const ch = String.fromCodePoint(src.codePointAt(i));
+cells.push({ ch: ch, colour: colour, wide: cellWidth(ch) === 2 });
+i += ch.length;
+}
+let units = 0;
+for (let k = 0; k < cells.length; k++) units += cells[k].wide ? 2 : 1;
+while (units < 40) {
+cells.push({ ch: ' ', colour: colour, wide: false });
+units += 1;
+}
+return cells;
+}
+function entryReducer(state, event) {
+const buf = String((state && state.buf != null) ? state.buf : '');
+const page = (state && state.page != null) ? state.page : 0;
+if (!event || typeof event !== 'object') return { state: { buf, page }, navigate: null };
+if (event.type === 'digit') {
+const d = String(event.d);
+if (buf.length === 0 && d === '0') return { state: { buf, page }, navigate: null };
+const next = buf + d;
+if (next.length >= 3) return { state: { buf: '', page }, navigate: Number(next) };
+return { state: { buf: next, page }, navigate: null };
+}
+if (event.type === 'back') return { state: { buf: buf.slice(0, -1), page }, navigate: null };
+if (event.type === 'timeout') return { state: { buf: '', page }, navigate: null };
+if (event.type === 'goto') return { state: { buf, page: event.n }, navigate: null };
+return { state: { buf, page }, navigate: null };
+}
+function escapeHtml(s) {
+return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function renderCells(cells) {
+let html = '';
+let i = 0;
+while (i < cells.length) {
+const colour = cells[i].colour;
+let inner = '';
+while (i < cells.length && cells[i].colour === colour) {
+const c = cells[i];
+inner += c.wide
+? '<span class="wd">' + escapeHtml(c.ch) + '</span>'
+: escapeHtml(c.ch);
+i += 1;
+}
+html += '<span class="' + colour + '">' + inner + '</span>';
+}
+return html;
+}
+function statusText(page) {
+if (page.status === 'hold') return 'ON HOLD';
+return page._fallbackNotice || (page.source + ' ' + page.retrieved + ' ' + page.status);
+}
+function updateStatusRow(text, fromCache) {
+var base = String(text).replace(/(\s*SAVED)+\s*$/, '').trimEnd();
+return fromCache && base ? base + ' SAVED' : base;
+}
+function renderPage(page, el, settingsArg) {
+const liveVal = (settingsArg && isSettingPage(page.number))
+? settingLabel(settingsArg, page.number)
+: null;
+function applyVal(row) {
+if (liveVal === null) return row.replace(/\{VAL\}/g, '');
+return row.replace(/\{VAL\}/g, liveVal);
+}
+const rows = [];
+rows.push(renderCells(layoutRow('P' + page.number + ' GHOST TELETEXT')));
+rows.push(renderCells(layoutRow(applyVal(page.title))));
+for (let i = 0; i < 20; i++) {
+rows.push(renderCells(layoutRow(applyVal(page.rows[i] || ''))));
+}
+rows.push(renderCells(layoutRow(statusText(page))));
+rows.push(
+renderCells(
+layoutRow(
+page.keys.map(function (k) { return k.number + ' ' + k.label; }).join('|')
+)
+)
+);
+el.innerHTML = rows
+.map(function (content) { return '<div class="row">' + content + '</div>'; })
+.join('');
+}
+var SETTING_KEYS=['gt-large-text','gt-high-contrast','gt-language','gt-reduced-motion'];
+function settingKey(n){return SETTING_KEYS[n-901]||'';}
+function isSettingPage(n){return n>=901&&n<=904;}
+function readSettings(pfx){
+var s=null;try{s=typeof localStorage!=='undefined'?localStorage:null;}catch(_){}
+function g(k){try{return s?s.getItem(k):null;}catch(_){return null;}}
+var lt=g('gt-large-text'),hc=g('gt-high-contrast'),la=g('gt-language'),rm=g('gt-reduced-motion');
+return{largeText:lt!==null?lt==='1':false,highContrast:hc!==null?hc==='1':false,language:la==='ko'?'ko':'en',reducedMotion:rm!==null?rm==='1':pfx===true};
+}
+function writeSettings(s){
+try{if(typeof localStorage==='undefined')return;
+localStorage.setItem('gt-large-text',s.largeText?'1':'0');
+localStorage.setItem('gt-high-contrast',s.highContrast?'1':'0');
+localStorage.setItem('gt-language',s.language==='ko'?'ko':'en');
+localStorage.setItem('gt-reduced-motion',s.reducedMotion?'1':'0');}catch(_){}
+}
+function toggleSetting(s,n){
+var nx={largeText:s.largeText,highContrast:s.highContrast,language:s.language,reducedMotion:s.reducedMotion};
+if(n===901)nx.largeText=!s.largeText;
+else if(n===902)nx.highContrast=!s.highContrast;
+else if(n===903)nx.language=s.language==='ko'?'en':'ko';
+else if(n===904)nx.reducedMotion=!s.reducedMotion;
+return nx;
+}
+function settingLabel(s,n){
+if(n===901)return s.largeText?'ON':'OFF';
+if(n===902)return s.highContrast?'ON':'OFF';
+if(n===903)return s.language==='ko'?'KOREAN':'ENGLISH';
+if(n===904)return s.reducedMotion?'ON':'OFF';
+return'';
+}
+function parseMeta(line) {
+if (typeof line !== 'string') return null;
+const parts = line.trim().split(/\s+/);
+if (parts.length !== 6 || parts[0] !== 'GT1') return null;
+const numStr = parts[1];
+const subTotalStr = parts[2];
+if (!/^\d+$/.test(numStr)) return null;
+const number = Number(numStr);
+if (number < 100 || number > 999) return null;
+const subMatch = /^(\d+)\/(\d+)$/.exec(subTotalStr);
+if (!subMatch) return null;
+const sub = Number(subMatch[1]);
+const total = Number(subMatch[2]);
+if (sub < 1 || total < 1 || sub > total) return null;
+return { number, sub, total };
+}
+function parseBundle(text, lang) {
+const map = new Map();
+if (typeof text !== 'string' || !text) return map;
+for (const entry of text.split('\x1e')) {
+const trimmed = entry.trim();
+if (!trimmed) continue;
+const meta = parseMeta(trimmed.split('\n')[0]);
+if (!meta) continue;
+const key = lang + '/' + meta.number + (meta.sub > 1 ? '.' + meta.sub : '');
+map.set(key, trimmed);
+}
+return map;
+}
+function pageFromBundle(bundleMap, lang, number, sub) {
+if (!bundleMap) return null;
+const key = lang + '/' + number + ((sub != null && sub > 1) ? '.' + sub : '');
+return bundleMap.get(key) ?? null;
+}
+function createBundleStore() {
+return { en: null, ko: null };
+}
+function getBundleEntry(store, lang) {
+if (!store || (lang !== 'en' && lang !== 'ko')) return null;
+return store[lang] || null;
+}
+function hasBundle(store, lang) {
+const e = getBundleEntry(store, lang);
+return !!e && e.map instanceof Map;
+}
+function setBundle(store, lang, map, fromCache) {
+if (!store || (lang !== 'en' && lang !== 'ko')) return store;
+store[lang] = { map: map, fromCache: !!fromCache };
+return store;
+}
+if (typeof module !== 'undefined' && module.exports) {
+module.exports = { cellWidth, rowWidth, parsePage, plainText, layoutRow, entryReducer, renderPage, readSettings, writeSettings, toggleSetting, settingKey, isSettingPage, settingLabel, parseMeta, parseBundle, pageFromBundle, statusText, updateStatusRow, createBundleStore, getBundleEntry, hasBundle, setBundle };
+}
+if (typeof document !== 'undefined') {
+const grid = document.getElementById('grid');
+const page100Src = document.getElementById('page-100');
+const BUFFER_TIMEOUT_MS = 10000; 
+let appState = { buf: '', page: 100 };
+let bufferTimer = null;
+let pendingHashNav = null;
+let currentPage = null;
+const prefersReducedMotion =
+typeof window.matchMedia === 'function' &&
+window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let settings = readSettings(prefersReducedMotion);
+function applySettings(s, rootEl) {
+rootEl.classList.toggle('large-text',    !!s.largeText);
+rootEl.classList.toggle('high-contrast', !!s.highContrast);
+rootEl.classList.toggle('lang-ko',       s.language === 'ko');
+rootEl.classList.toggle('reduced-motion', !!s.reducedMotion);
+}
+function renderNotFound(n) {
+showingNotFound = true;
+const body = ['No page at this number.', 'Type 100 for the index.'];
+const rows = [];
+rows.push(renderCells(layoutRow(headerText(appState.page, appState.buf))));
+rows.push(renderCells(layoutRow('PAGE ' + n + ' NOT FOUND')));
+for (let i = 0; i < 20; i++) rows.push(renderCells(layoutRow(body[i] || '')));
+rows.push(renderCells(layoutRow('NOT FOUND')));
+rows.push(renderCells(layoutRow('100 Index|101 Help|110 Alert|190 Hold')));
+grid.innerHTML = rows
+.map(function (c) { return '<div class="row">' + c + '</div>'; })
+.join('');
+}
+function clearBufferTimer() {
+if (bufferTimer !== null) { clearTimeout(bufferTimer); bufferTimer = null; }
+}
+function resetBufferTimer() {
+clearBufferTimer();
+if (appState.buf.length > 0) {
+bufferTimer = setTimeout(function () { dispatch({ type: 'timeout' }); }, BUFFER_TIMEOUT_MS);
+}
+}
+function dispatch(event) {
+const result = entryReducer(appState, event);
+appState = result.state;
+if (event.type === 'digit' || event.type === 'back') resetBufferTimer();
+else if (event.type === 'timeout') clearBufferTimer();
+renderHeader();
+if (result.navigate !== null) {
+clearBufferTimer();
+route(result.navigate);
+}
+}
+const srEl = document.getElementById('sr');
+function announceSettingChange(s, n) {
+if (!srEl) return;
+var names = { 901: 'Large text', 902: 'High contrast', 903: 'Language', 904: 'Reduced motion' };
+var label = settingLabel(s, n);
+srEl.textContent = (names[n] || 'Setting') + ': ' + label;
+}
+function pageUrl(n, sub, lang) {
+var s = sub > 1 ? '.' + sub : '';
+return 'p/' + lang + '/' + n + s + '.txt';
+}
+async function fetchPageWithFallback(n, sub, lang) {
+var preferred = pageUrl(n, sub, lang);
+var res = await fetch(preferred);
+if (res.ok) return { text: await res.text(), lang: lang, fallback: false };
+var other = lang === 'ko' ? 'en' : 'ko';
+var fallbackUrl = pageUrl(n, sub, other);
+var res2 = await fetch(fallbackUrl);
+if (res2.ok) return { text: await res2.text(), lang: other, fallback: true, preferred: lang };
+throw new Error('HTTP ' + res.status);
+}
+var bundleStore = createBundleStore();
+var showingNotFound = false;
+var pageTextCache = new Map();
+function pageCacheKey(lang, number, sub) {
+return lang + '/' + number + (sub > 1 ? '.' + sub : '');
+}
+async function loadBundle(lang) {
+if (hasBundle(bundleStore, lang)) return;
+try {
+var url = '/bundle.' + lang + '.txt';
+var response = null;
+var fromCache = false;
+try {
+if ('caches' in window) {
+var c = await caches.open('gt-v1');
+var hit = await c.match(url);
+if (hit) { response = hit; fromCache = true; }
+}
+} catch (_) {}
+if (!response) response = await fetch(url);
+setBundle(bundleStore, lang, parseBundle(await response.text(), lang), fromCache);
+window.__GT_BUNDLE__ = true;
+window.__GT_BUNDLE_LANGS__ = window.__GT_BUNDLE_LANGS__ || {};
+window.__GT_BUNDLE_LANGS__[lang] = true;
+if (currentPage && !showingNotFound && settings.language === lang) {
+writeStatusRow(updateStatusRow(statusText(currentPage), fromCache));
+}
+} catch (_) {
+}
+}
+function writeStatusRow(text) {
+if (!text) return;
+var row = grid.children[22];
+if (row) row.innerHTML = renderCells(layoutRow(text));
+}
+function formatClock(showSeconds) {
+var now = new Date();
+var hh = String(now.getHours()).padStart(2, '0');
+var mm = String(now.getMinutes()).padStart(2, '0');
+if (!showSeconds) return hh + ':' + mm;
+var ss = String(now.getSeconds()).padStart(2, '0');
+return hh + ':' + mm + ':' + ss;
+}
+function headerText(page, buf) {
+var left = buf.length > 0
+? 'P' + buf + '_'.repeat(3 - buf.length) + ' GHOST TELETEXT'
+: 'P' + page + ' GHOST TELETEXT';
+var time = formatClock(!settings.reducedMotion);
+var pad = Math.max(1, 40 - left.length - time.length);
+return left + ' '.repeat(pad) + time;
+}
+function renderHeader() {
+const row0 = grid.children[0];
+if (row0) row0.innerHTML = renderCells(layoutRow(headerText(appState.page, appState.buf)));
+}
+function tickClock() {
+renderHeader();
+var delay = settings.reducedMotion ? 60000 : 1000;
+setTimeout(tickClock, delay);
+}
+async function route(n) {
+try {
+const isConfirm = isSettingPage(n) && currentPage !== null && currentPage.number === n;
+if (isConfirm) {
+settings = toggleSetting(settings, n);
+writeSettings(settings);
+applySettings(settings, document.documentElement);
+announceSettingChange(settings, n);
+if (n === 903) {
+await loadBundle(settings.language);
+var reloadTarget = currentPage ? currentPage.number : 100;
+}
+}
+var sub = 1;
+var langEntry = getBundleEntry(bundleStore, settings.language);
+var bText = langEntry ? pageFromBundle(langEntry.map, settings.language, n, sub) : null;
+var fromCache = bText !== null && (langEntry ? langEntry.fromCache : false);
+var fetched;
+if (bText !== null) {
+fetched = { text: bText, lang: settings.language, fallback: false };
+} else {
+fetched = await fetchPageWithFallback(n, sub, settings.language);
+}
+var text = fetched.text;
+pageTextCache.set(pageCacheKey(fetched.lang, n, sub), text);
+var page = parsePage(text);
+if (fetched.fallback) {
+page = Object.assign({}, page, { _fallbackNotice: fetched.preferred === 'ko' ? 'EN ONLY' : 'KO ONLY' });
+}
+renderPage(page, grid, settings);
+showingNotFound = false;
+writeStatusRow(updateStatusRow(statusText(page), fromCache));
+if (!isConfirm && srEl) {
+if (isSettingPage(n)) {
+const v = settingLabel(settings, n);
+const p2 = Object.assign({}, page, {
+title: String(page.title).replace(/\{VAL\}/g, v),
+rows: page.rows.map(function (r) { return String(r).replace(/\{VAL\}/g, v); }),
+});
+srEl.textContent = plainText(p2);
+} else {
+srEl.textContent = plainText(page);
+}
+}
+appState = entryReducer(appState, { type: 'goto', n }).state;
+renderHeader();
+updateColourKeys(page.keys);
+currentPage = page;
+updateHash(n);
+} catch (e) {
+var isNetworkError = e instanceof TypeError;
+if (isNetworkError) {
+var sub2 = 1;
+var cacheKey = pageCacheKey(settings.language, n, sub2);
+var cachedText = pageTextCache.get(cacheKey);
+if (!cachedText) {
+var other2 = settings.language === 'ko' ? 'en' : 'ko';
+cachedText = pageTextCache.get(pageCacheKey(other2, n, sub2));
+}
+if (cachedText) {
+try {
+var cachedPage = parsePage(cachedText);
+renderPage(cachedPage, grid, settings);
+showingNotFound = false;
+writeStatusRow('NO SIGNAL - showing saved copy');
+appState = entryReducer(appState, { type: 'goto', n }).state;
+renderHeader();
+updateColourKeys(cachedPage.keys);
+currentPage = cachedPage;
+updateHash(n);
+if (srEl) srEl.textContent = plainText(cachedPage);
+} catch (_) {
+renderNotFound(n);
+}
+} else {
+showingNotFound = true;
+var rows = [];
+rows.push(renderCells(layoutRow(headerText(appState.page, appState.buf))));
+rows.push(renderCells(layoutRow('NO SIGNAL')));
+var retryBody = 'Could not load page ' + n + '. Type the number again to retry.';
+for (var ri = 0; ri < 20; ri++) {
+rows.push(renderCells(layoutRow(ri === 0 ? retryBody : '')));
+}
+rows.push(renderCells(layoutRow('NO SIGNAL')));
+rows.push(renderCells(layoutRow('100 Index|101 Help|110 Alert|190 Hold')));
+grid.innerHTML = rows
+.map(function (c) { return '<div class="row">' + c + '</div>'; })
+.join('');
+}
+} else {
+renderNotFound(n);
+}
+}
+}
+function updateHash(n) {
+const target = '#' + n;
+if (location.hash !== target) {
+pendingHashNav = n;
+location.hash = target;
+}
+}
+function parseHash(hash) {
+const m = /^#(\d{3})$/.exec(hash || '');
+return m ? Number(m[1]) : null;
+}
+function onHashChange() {
+const n = parseHash(location.hash);
+if (n === null) return;
+if (pendingHashNav !== null && pendingHashNav === n) { pendingHashNav = null; return; }
+pendingHashNav = null;
+route(n);
+}
+function updateColourKeys(keys) {
+var colours = ['r', 'g', 'y', 'c'];
+for (var i = 0; i < colours.length; i++) {
+var btn = document.getElementById('kp-' + colours[i]);
+if (!btn) continue;
+var k = keys && keys[i];
+if (k) {
+btn.dataset.page = k.number;
+btn.setAttribute('aria-label', colours[i].toUpperCase() + ': ' + k.number + ' ' + k.label);
+btn.innerHTML =
+'<span class="kp-colour-label">' +
+escapeHtml(String(k.number)) + '\n' + escapeHtml(k.label) +
+'</span>';
+}
+}
+}
+function navigateColourKey(i) {
+if (!currentPage || !currentPage.keys) return;
+var k = currentPage.keys[i];
+if (k) route(k.number);
+}
+function navigateNext() {
+var n = appState.page;
+var total = currentPage ? currentPage.total : 1;
+var sub = currentPage ? currentPage.sub : 1;
+if (sub < total) {
+route(n);
+} else {
+route(n < 999 ? n + 1 : 100);
+}
+}
+function navigatePrev() {
+var n = appState.page;
+var sub = currentPage ? currentPage.sub : 1;
+if (sub > 1) {
+route(n);
+} else {
+route(n > 100 ? n - 1 : 999);
+}
+}
+function onKeyDown(e) {
+if (/^[0-9]$/.test(e.key)) {
+e.preventDefault();
+dispatch({ type: 'digit', d: e.key });
+} else if (e.key === 'Backspace') {
+e.preventDefault();
+dispatch({ type: 'back' });
+} else if (e.key === 'r' || e.key === 'R') {
+e.preventDefault();
+navigateColourKey(0);
+} else if (e.key === 'g' || e.key === 'G') {
+e.preventDefault();
+navigateColourKey(1);
+} else if (e.key === 'y' || e.key === 'Y') {
+e.preventDefault();
+navigateColourKey(2);
+} else if (e.key === 'c' || e.key === 'C') {
+e.preventDefault();
+navigateColourKey(3);
+} else if (e.key === 'ArrowRight') {
+e.preventDefault();
+navigateNext();
+} else if (e.key === 'ArrowLeft') {
+e.preventDefault();
+navigatePrev();
+}
+}
+function init() {
+applySettings(settings, document.documentElement);
+window.addEventListener('hashchange', onHashChange);
+document.addEventListener('keydown', onKeyDown);
+tickClock();
+document.querySelectorAll('.kp-btn[data-digit]').forEach(function (btn) {
+btn.addEventListener('click', function () {
+dispatch({ type: 'digit', d: btn.dataset.digit });
+});
+});
+var prevBtn = document.getElementById('kp-prev');
+if (prevBtn) prevBtn.addEventListener('click', navigatePrev);
+var nextBtn = document.getElementById('kp-next');
+if (nextBtn) nextBtn.addEventListener('click', navigateNext);
+var clearBtn = document.getElementById('kp-clear');
+if (clearBtn) clearBtn.addEventListener('click', function () { dispatch({ type: 'back' }); });
+document.querySelectorAll('.kp-colour').forEach(function (btn) {
+btn.addEventListener('click', function () {
+var colours = { r: 0, g: 1, y: 2, c: 3 };
+var idx = colours[btn.dataset.colour];
+if (idx !== undefined) navigateColourKey(idx);
+});
+});
+const n = parseHash(location.hash);
+if (n !== null) {
+route(n);
+} else if (page100Src) {
+try {
+var p = parsePage(page100Src.textContent || '');
+renderPage(p, grid, settings);
+if (srEl) srEl.textContent = plainText(p);
+currentPage = p;
+appState = entryReducer(appState, { type: 'goto', n: p.number }).state;
+updateColourKeys(p.keys);
+} catch (e) {
+grid.textContent = page100Src.textContent || '';
+}
+renderHeader();
+}
+loadBundle(settings.language);
+}
+if (grid) init();
+}
+if (typeof window !== 'undefined') {
+window.GhostTeletext = { parsePage, renderPage, layoutRow, plainText, entryReducer, readSettings, writeSettings, toggleSetting, settingKey, isSettingPage, settingLabel, parseMeta, parseBundle, pageFromBundle, statusText, updateStatusRow, createBundleStore, getBundleEntry, hasBundle, setBundle };
+}
+})();
+</script>
+</body>
+</html>

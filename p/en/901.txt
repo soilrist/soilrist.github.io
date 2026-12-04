@@ -1,0 +1,12 @@
+GT1 901 1/1 static - -
+{y}LARGE TEXT           P901
+{w}Large text is now: {VAL}
+{w}Type 901 again to toggle.
+{w}
+{w}ON: glyphs 24px min; lines
+{w}reflow to screen width; row
+{w}colour preserved per line.
+{w}OFF: normal 40x24 grid.
+{w}
+{w}Official instructions first.
+100 Idx|902 HiCon|903 Lang|904 Motn
